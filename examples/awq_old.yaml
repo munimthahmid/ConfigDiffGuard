@@ -1,0 +1,7 @@
+model: Qwen/Qwen2.5-7B-Instruct
+engine:
+  tensor_parallel_size: 1
+  max_model_len: 8192
+  gpu_memory_utilization: 0.80
+  dtype: bfloat16
+  enforce_eager: false

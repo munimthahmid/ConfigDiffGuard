@@ -1,0 +1,10 @@
+model: meta-llama/Llama-3.1-8B-Instruct
+engine:
+  tensor_parallel_size: 1
+  pipeline_parallel_size: 1
+  max_model_len: 8192
+  gpu_memory_utilization: 0.85
+  dtype: bfloat16
+  enforce_eager: false
+server:
+  swap_space: 4

@@ -1,0 +1,11 @@
+{
+  "runtime": {
+    "version": "0.8.2",
+    "VLLM_USE_V1": false
+  },
+  "serve": {
+    "tensor_parallel_size": 2,
+    "gpu_memory_utilization": 0.88,
+    "cpu_offload_gb": 0
+  }
+}

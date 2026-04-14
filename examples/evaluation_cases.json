@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "id": "full_stack_yaml",
+      "title": "Full-stack risky upgrade",
+      "old": "examples/old.yaml",
+      "new": "examples/new.yaml",
+      "env": "examples/env.json",
+      "expected_rules": ["R1.1", "M2.1", "M2.2", "M2.3", "C3.1", "C3.4"],
+      "expected_families": [
+        "resource_parallelism_mismatch",
+        "memory_pressure_risk",
+        "incompatible_combination"
+      ],
+      "grounded_issue_ids": [14143, 18478, 22624, 17513, 36772]
+    },
+    {
+      "id": "v1_memory_json",
+      "title": "Version/V1 memory regression",
+      "old": "examples/old2.json",
+      "new": "examples/new2.json",
+      "expected_rules": ["R1.2", "M2.2", "M2.4"],
+      "expected_families": [
+        "resource_parallelism_mismatch",
+        "memory_pressure_risk"
+      ],
+      "grounded_issue_ids": [15664, 17431, 33155]
+    },
+    {
+      "id": "pipeline_parallel_limit",
+      "title": "Pipeline parallel limit breach",
+      "old": "examples/resource_old.yaml",
+      "new": "examples/resource_new.yaml",
+      "expected_rules": ["R1.3"],
+      "expected_families": ["resource_parallelism_mismatch"],
+      "grounded_issue_ids": [30128]
+    },
+    {
+      "id": "awq_dtype_mismatch",
+      "title": "AWQ with unsupported dtype",
+      "old": "examples/awq_old.yaml",
+      "new": "examples/awq_new.yaml",
+      "expected_rules": ["C3.1", "C3.2"],
+      "expected_families": ["incompatible_combination"],
+      "grounded_issue_ids": [28857, 16128]
+    },
+    {
+      "id": "bitsandbytes_without_eager",
+      "title": "bitsandbytes without eager mode",
+      "old": "examples/bnb_old.yaml",
+      "new": "examples/bnb_new.yaml",
+      "expected_rules": ["C3.1", "C3.3"],
+      "expected_families": ["incompatible_combination"],
+      "grounded_issue_ids": [5569, 10710]
+    }
+  ]
+}
