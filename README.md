@@ -4,7 +4,7 @@ ConfigDiffGuard is a lightweight CLI that compares an old vLLM config against a 
 
 ## Status
 
-The 2-week MVP is complete through **Day 14**.
+ConfigDiffGuard is complete and ready to use as a focused research project.
 
 - 36 manually labeled configuration-related vLLM issues
 - 3 frozen failure-pattern families
@@ -159,4 +159,4 @@ configdiffguard/
 
 ## Final State
 
-ConfigDiffGuard now stands as a shareable MVP research artifact: a small, grounded, explainable detector for risky vLLM config diffs, backed by a labeled issue set, implemented rule families, example evaluations, and polished presentation assets.
+ConfigDiffGuard now stands as a shareable research artifact: a small, grounded, explainable detector for risky vLLM config diffs, backed by a labeled issue set, implemented rule families, example evaluations, and polished presentation assets.

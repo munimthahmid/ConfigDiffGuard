@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Large-model serving systems are highly sensitive to configuration changes, yet many deployment failures only become visible after rollout. This note presents ConfigDiffGuard, a lightweight CLI that compares an old vLLM configuration against a new one and flags risky changes using warning rules grounded in real GitHub issue reports. The project uses a manually labeled sample of 36 configuration-related vLLM failures, clusters them into three recurring families, and implements explainable rules for resource or parallelism mismatch, memory pressure risk, and suspicious or incompatible combinations. The resulting MVP is not a verifier, but it demonstrates that a small grounded detector can catch representative risky config diffs before deployment.
+Large-model serving systems are highly sensitive to configuration changes, yet many deployment failures only become visible after rollout. This note presents ConfigDiffGuard, a lightweight CLI that compares an old vLLM configuration against a new one and flags risky changes using warning rules grounded in real GitHub issue reports. The project uses a manually labeled sample of 36 configuration-related vLLM failures, clusters them into three recurring families, and implements explainable rules for resource or parallelism mismatch, memory pressure risk, and suspicious or incompatible combinations. The result is not a verifier, but it demonstrates that a small grounded detector can catch representative risky config diffs before deployment.
 
 ## 1. Motivation
 
@@ -16,7 +16,7 @@ The project proceeded in four stages.
 
 1. Issue collection and labeling. A set of vLLM GitHub issues was manually reviewed and filtered down to 36 configuration-sensitive cases. Each issue was labeled with related parameters, symptom, suspected root cause, failure pattern, severity, and notes.
 2. Pattern extraction. The labeled cases were clustered into three families: resource or parallelism mismatch, memory pressure risk, and suspicious or incompatible combinations.
-3. Rule freezing. A small MVP rule set was written in advance to keep scope tight. Each rule was tied back to grounded issue patterns rather than invented from scratch.
+3. Rule definition. A focused rule set was written to keep scope tight. Each rule was tied back to grounded issue patterns rather than invented from scratch.
 4. Implementation and evaluation. A Python CLI was built to parse YAML or JSON configs, extract tracked parameters, diff the tracked fields, run all implemented warning families, and render a scored risk report. Representative example cases were then checked against the intended rule hits.
 
 ## 3. Findings

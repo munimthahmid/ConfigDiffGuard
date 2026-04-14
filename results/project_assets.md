@@ -21,4 +21,4 @@ I built a small systems-reliability project called ConfigDiffGuard that studies 
 
 ## Short Interview Summary
 
-This project is a compact example of turning messy real-world failure reports into a usable engineering artifact. The key contribution is not a complex model; it is the workflow of collecting evidence, extracting stable patterns, freezing an MVP rule set, and building a tool that surfaces risky config diffs in a way an operator can understand quickly.
+This project is a compact example of turning messy real-world failure reports into a usable engineering artifact. The key contribution is not a complex model; it is the workflow of collecting evidence, extracting stable patterns, defining a focused rule set, and building a tool that surfaces risky config diffs in a way an operator can understand quickly.

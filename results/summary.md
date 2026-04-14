@@ -2,7 +2,7 @@
 
 ## Final Status
 
-ConfigDiffGuard is complete as a small MVP research artifact after **Day 14**.
+ConfigDiffGuard is complete as a small research artifact.
 
 - Labeled issues: `36`
 - Failure families: `3`
@@ -40,7 +40,7 @@ The final dataset pass confirmed:
 - all current labels use the intended severity vocabulary of `HIGH` and `MEDIUM`
 - the implemented warning families still match the main clusters found in the labeled issue set
 
-## What The MVP Catches Well
+## What The Tool Catches Well
 
 - risky tensor/pipeline parallelism increases, especially when environment metadata is available
 - memory-pressure changes such as large context jumps and aggressive utilization increases

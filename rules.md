@@ -1,8 +1,8 @@
-# ConfigDiffGuard Rule Spec (Day 5 Frozen)
+# ConfigDiffGuard Rule Specification
 
-This document freezes the first MVP rule logic for ConfigDiffGuard.
-It is grounded in the labeled vLLM issue set and is the source of truth
-for implementation work starting on Day 6.
+This document defines the core rule logic for ConfigDiffGuard.
+It is grounded in the labeled vLLM issue set and serves as the source of truth
+for the current implementation.
 
 ## Scope
 
@@ -168,9 +168,8 @@ are aggressive
 
 **Grounded in:** `#17513`
 
-## Frozen MVP Priorities
+## Current Rule Coverage
 
-- Implement family 1 first on Day 7.
-- Implement family 2 second on Day 8.
-- Implement family 3 third on Day 9.
-- Do not add extra rule families until these rules work end-to-end.
+- Resource and parallelism checks are implemented as `R1.1` to `R1.4`.
+- Memory-pressure checks are implemented as `M2.1` to `M2.4`.
+- Compatibility checks are implemented as `C3.1` to `C3.4`.

@@ -51,7 +51,7 @@ non-config/runtime-noise cases from the initial search pass.
 | 25 | [#17513](https://github.com/vllm-project/vllm/issues/17513) | EAGLE TP>1 + enforce_eager errors | tensor_parallel_size>1, enforce_eager, speculative decoding | Error during speculative decode with TP>1 |
 | 26 | [#34028](https://github.com/vllm-project/vllm/issues/34028) | "Unknown quantization" after vLLM upgrade (FP8 model) | quantization (FP8), version upgrade | "Found unknown quantization" error |
 
-### Category D — Additional pass-2 candidates (new in Day 3)
+### Category D — Additional pass-2 candidates
 
 | # | Issue | Title | Key Params | Symptom |
 |---|-------|-------|------------|---------|

@@ -5,5 +5,5 @@
 - `resource_old.yaml` / `resource_new.yaml`: focused pipeline-parallel mismatch case
 - `awq_old.yaml` / `awq_new.yaml`: focused AWQ dtype incompatibility case
 - `bnb_old.yaml` / `bnb_new.yaml`: focused bitsandbytes-without-eager case
-- `env.json`: sample environment metadata that triggers a day-7 TP warning
+- `env.json`: sample environment metadata that triggers a tensor-parallel warning
 - `evaluation_cases.json`: manifest used by `python src/evaluate_examples.py`

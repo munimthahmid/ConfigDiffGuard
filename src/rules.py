@@ -1,6 +1,6 @@
 """Rule specifications and executable checks for ConfigDiffGuard.
 
-By day 9, all three frozen rule families are implemented:
+The current implementation covers three rule families:
 - resource / parallelism mismatch
 - memory pressure risk
 - suspicious / incompatible combinations
@@ -258,7 +258,7 @@ def evaluate_resource_parallelism(
     new_params: dict[str, Any],
     env_params: dict[str, Any] | None = None,
 ) -> list[RiskWarning]:
-    """Evaluate the day-7 resource/parallelism mismatch rules."""
+    """Evaluate resource/parallelism mismatch rules."""
 
     env_params = env_params or {}
     warnings: list[RiskWarning] = []
@@ -297,12 +297,12 @@ def evaluate_resource_parallelism(
 
     if new_pp > old_pp and new_pp > PIPELINE_PARALLEL_HARD_LIMIT:
         warnings.append(
-            _build_warning(
-                "R1.3",
-                summary="pipeline_parallel_size moved beyond the current safe MVP limit",
-                reason="The labeled issue set contains a direct startup failure above this range.",
-                evidence=(
-                    f"pipeline_parallel_size: {old_pp} -> {new_pp}",
+                _build_warning(
+                    "R1.3",
+                    summary="pipeline_parallel_size moved beyond the current safety limit",
+                    reason="The labeled issue set contains a direct startup failure above this range.",
+                    evidence=(
+                        f"pipeline_parallel_size: {old_pp} -> {new_pp}",
                     f"current_limit: {PIPELINE_PARALLEL_HARD_LIMIT}",
                 ),
             )
@@ -333,7 +333,7 @@ def evaluate_memory_pressure(
     old_params: dict[str, Any],
     new_params: dict[str, Any],
 ) -> list[RiskWarning]:
-    """Evaluate the day-8 memory-pressure rules."""
+    """Evaluate memory-pressure rules."""
 
     warnings: list[RiskWarning] = []
 
@@ -434,7 +434,7 @@ def evaluate_incompatible_combinations(
     old_params: dict[str, Any],
     new_params: dict[str, Any],
 ) -> list[RiskWarning]:
-    """Evaluate the day-9 compatibility/suspicion rules."""
+    """Evaluate compatibility and suspicion rules."""
 
     warnings: list[RiskWarning] = []
 
@@ -635,7 +635,7 @@ def _coerce_str(value: Any) -> str | None:
 
 
 def _normalize_quantization(value: Any) -> str | None:
-    """Normalize quantization labels to the frozen MVP vocabulary."""
+    """Normalize quantization labels to the supported vocabulary."""
 
     text = _coerce_str(value)
     if text is None:
@@ -666,7 +666,7 @@ def _normalize_dtype(value: Any) -> str | None:
 
 
 def _is_constrained_gpu(gpu_type: str | None) -> bool:
-    """Detect a few older/tighter GPU families called out by the current MVP."""
+    """Detect a few older or tighter GPU families called out by the current ruleset."""
 
     if not gpu_type:
         return False
@@ -689,7 +689,7 @@ def _speculative_decoding_enabled(params: dict[str, Any]) -> bool:
 
 
 def _aggressive_memory_state(max_model_len: int | None, gpu_memory_utilization: float | None) -> bool:
-    """Capture the high-risk memory states used by the day-5 rule freeze."""
+    """Capture the high-risk memory states used by the current rule thresholds."""
 
     return (
         (gpu_memory_utilization is not None and gpu_memory_utilization >= HIGH_UTILIZATION)
